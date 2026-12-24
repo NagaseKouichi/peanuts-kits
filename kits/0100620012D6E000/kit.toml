@@ -4,6 +4,7 @@ title_id = "0100620012D6E000"
 name = "Big Brain Academy: Brain vs. Brain"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100620012D6E000"
 

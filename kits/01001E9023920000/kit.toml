@@ -4,6 +4,7 @@ title_id = "01001E9023920000"
 name = "Trails in the Sky 1st Chapter (Asia)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["giftederic"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01001E9023920000"
 
