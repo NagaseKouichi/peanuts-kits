@@ -24,7 +24,7 @@ kit that each file of its profile is in its folder, byte for byte.
 ## kit.toml
 
 Change by hand: `name`, `version`, `released` (the date of the version), `authors` (GitHub logins), `[game]`, `[builds]` (one table per game
-version: `main` and `sdk` build IDs from the log, `status` one of `verified`, `supported`, `experimental`, `untested`), `[capabilities]`.
+version: `main` and `sdk` build IDs from the log, `status` one of `verified`, `supported`, `experimental`, `untested`: [how far tested](how-far-tested.md)), `[capabilities]`.
 `core_api`, `profile_schema` and `shader_chain` of `[abi]` are the same for every kit and move with
 [core.lock](../maintainers/core-lock.md). `engine_baseline` is the `baseline` of `game.tsv` (left out without one). `kitctl check` refuses
 another.

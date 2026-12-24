@@ -1,0 +1,16 @@
+format = "pnk-compat/1"
+
+[overall]
+status = "playable"
+confidence = "device-verified"
+tested_versions = ["1.0.4"]
+
+[[device_reports]]
+device = "AYN Thor Max"
+gpu = "Adreno 740"
+driver = "Turnip T31v2 (Mesa 27.0.0-devel)"
+game_version = "1.0.4"
+kit_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-22"
+notes = "More than 12 minutes of play, past the first scene and into Chapter 2. Log: https://github.com/user-attachments/files/36703555/MoominMidsummerMadness-010009E0263CA000-Turnip-T31v2-evidence.zip"

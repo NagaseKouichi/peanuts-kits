@@ -22,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/music.bank"
 [builds."1.23.55063"]
 main = "5b050c55b8264040b642a0cdca5ded83"
 sdk = "3644a6760469451cabc99f00c540acc2"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

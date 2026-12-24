@@ -23,7 +23,7 @@ romfs_marker = "BmGame/CookedSwitch/Textures.tfc"
 [builds."1.0.1"]
 main = "e7e57340fb0313d12013749cf5f6770f"
 sdk = "2aef2cffb104ee7c9e212fd2f4c731e9"
-status = "supported"
+status = "verified"
 shaders = "base"
 
 [capabilities]

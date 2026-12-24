@@ -22,7 +22,7 @@ romfs_marker = "Assets.dat"
 [builds."1.0.12"]
 main = "4e1e4c7bc925853c998b8af07726c87d"
 sdk = "a65883c2863f42f93e0f43f2d7aba0e8"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

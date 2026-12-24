@@ -22,7 +22,7 @@ romfs_marker = "DSDB.nx64.mvgl"
 [builds."1.0.3"]
 main = "bedae701dd8565cdc494ca8dc3c840e8"
 sdk = "e29be8ad6778527aa248310d0c71a8a5"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

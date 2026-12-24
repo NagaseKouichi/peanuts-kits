@@ -1,0 +1,16 @@
+format = "pnk-compat/1"
+
+[overall]
+status = "playable"
+confidence = "device-verified"
+tested_versions = ["1.0.0"]
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.0"
+kit_version = "1.0.2"
+status = "playable"
+tested_on = "2026-12-23"
+notes = "10.7 minutes of play from a new game. Log: https://github.com/user-attachments/files/36759522/batman-asylum-kit-1.0.2-from-pnk.txt"

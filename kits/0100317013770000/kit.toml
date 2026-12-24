@@ -22,7 +22,7 @@ romfs_marker = "moria/sdf/nx/data/sdf_A_0000.sdfdata"
 [builds."1.6.2225577"]
 main = "5b76a43b231e0640521ac66203f7c178"
 sdk = "43211771ed39e7fcef03d88e27091831"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

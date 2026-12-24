@@ -22,7 +22,7 @@ romfs_marker = "Archive/Resident.nx.bea"
 [builds."1.1.1"]
 main = "2841e26d7fb8aa1783afd4b6c116d4f9"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

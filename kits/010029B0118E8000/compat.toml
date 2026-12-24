@@ -1,0 +1,16 @@
+format = "pnk-compat/1"
+
+[overall]
+status = "playable"
+confidence = "device-verified"
+tested_versions = ["1.0.3"]
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.3"
+kit_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-23"
+notes = "16.8 minutes, about 13 of them races. Log: https://github.com/user-attachments/files/36761576/hot-pursuit-kit-1.0.0-from-pnk.txt"

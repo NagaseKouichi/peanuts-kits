@@ -22,7 +22,7 @@ romfs_marker = "Carrot4/Content/Paks/Carrot4-Switch.ucas"
 [builds."1.1.1"]
 main = "060f827bd2b38703e9ea11e3210d89bc"
 sdk = "30a1e87b52f5a2ac9879685cbfb93d7c"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [builds."2.0.0"]

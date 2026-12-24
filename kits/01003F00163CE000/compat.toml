@@ -1,0 +1,16 @@
+format = "pnk-compat/1"
+
+[overall]
+status = "playable"
+confidence = "device-verified"
+tested_versions = ["1.0.1"]
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.0.1"
+kit_version = "1.0.1"
+status = "playable"
+tested_on = "2026-12-23"
+notes = "15.8 minutes from the first scene on, with gliding over the city. Log: https://github.com/user-attachments/files/36769816/arkham-city-kit-1.0.1-from-pnk.txt"

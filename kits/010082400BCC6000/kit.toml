@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/010082400bcc6000"
 title_id = "010082400BCC6000"
 name = "Untitled Goose Game"
-version = "1.0.2"
-released = "2026-12-07"
+version = "1.0.3"
+released = "2026-12-24"
 authors = ["igawa6", "Alliance-Sky"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010082400BCC6000"
@@ -22,7 +22,7 @@ romfs_marker = "Data/sharedassets2.assets.resS"
 [builds."(v458752)"]
 main = "dbc3424ab22de644a987386dc692d327"
 sdk = "3ae34e689d7a35f13cbf42bfd672af8b"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

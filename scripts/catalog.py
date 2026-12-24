@@ -44,6 +44,13 @@ def versions(k):
     return [v.split(' (')[0] if not v.startswith('(') else v.strip('()') for v in k.get('builds', {})]
 
 
+def tested(k):
+    """How far a kit's game versions were played (peanuts-docs/creators/how-far-tested.md): one word when they are alike, else each version's"""
+    builds = list(zip(versions(k), (b['status'].capitalize() for b in k.get('builds', {}).values())))
+    words = list(dict.fromkeys(s for _, s in builds))
+    return words[0] if len(words) == 1 else ', '.join(f'{v}: {s}' for v, s in builds)
+
+
 def problems(root=ROOT):
     out, seen = [], set()
     for r in rows(root):
@@ -69,9 +76,9 @@ def table(root=ROOT):
         k = kit(r['title_id'], root) or {}
         shown = r['update'] or ', '.join(dict.fromkeys(versions(k))) or '?'
         link = f"[{k.get('version', '?')}]({REPO}/tree/main/kits/{r['title_id']})"
-        lines.append(f"| {r['name']} | `{r['title_id']}` | {shown} | {link} | {'Yes' if r['companion'] == 'yes' else 'No'} | "
+        lines.append(f"| {r['name']} | `{r['title_id']}` | {shown} | {tested(k)} | {link} | {'Yes' if r['companion'] == 'yes' else 'No'} | "
                      f"{' '.join(badge(a) for a in r['contributors'])} |")
-    head = '| Game | Title ID | Game update | Kit | Companion | Brought by |\n|---|---|---|---|---|---|\n'
+    head = '| Game | Title ID | Game update | Tested | Kit | Companion | Brought by |\n|---|---|---|---|---|---|---|\n'
     return len(lines), head + '\n'.join(lines) + '\n'
 
 
@@ -79,9 +86,14 @@ def page(root=ROOT):
     count, rows_md = table(root)
     return ('# Supported games\n\n'
             '<!-- Written by scripts/catalog.py from catalog/games.tsv and the kits. Edit catalog/games.tsv or a kit, not this page. -->\n\n'
-            f'peanuts-kits releases a build kit for {count} games. Game update shows the versions a kit builds; Kit is the kit\'s version '
+            f'peanuts-kits releases a build kit for {count} games. Game update shows the versions a kit builds; Tested how far '
+            'the game was played on Android; Kit is the kit\'s version '
             '(the app shows it under Library › Kits); Companion whether the game is in the Eden Duo Companions catalog; Brought by the '
             'community members who brought the game to Peanuts Native.\n\n'
+            '- **Verified**: built from this very kit and played for at least 10 minutes on Android, with a log anyone can read.\n'
+            '- **Supported**: played on Android, but for a shorter time or not from this very kit.\n'
+            '- **Experimental**: it starts on Android. How far it goes from there is not known.\n'
+            '- **Untested**: nobody has reported a run on Android yet. It may not start.\n\n'
             + rows_md)
 
 
@@ -107,7 +119,8 @@ def readme(root=ROOT):
                    f'  <img alt="coming next" src="https://img.shields.io/badge/coming_next-{len(nxt)}-F2B705">\n'
                    '  <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">\n'
                    '</p>\n'),
-        'games': (f'{count} games have a kit. Game update is the version of the game the kit is made for, Kit the kit\'s own version, Companion '
+        'games': (f'{count} games have a kit. Game update is the version of the game the kit is made for, Tested how far it was played on Android '
+                  '([what the words mean](peanuts-docs/players/supported-games.md)), Kit the kit\'s own version, Companion '
                   'whether the game has a companion for the second screen, and Brought by who brought it to Peanuts Native.\n\n' + rows_md),
         'next': ('| Game | Title ID | Game update |\n|---|---|---|\n' + ''.join(f'| {n} | `{t}` | {v} |\n' for n, t, v in nxt)),
     }

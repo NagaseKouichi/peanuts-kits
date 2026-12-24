@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/0100eb100ab42000"
 title_id = "0100EB100AB42000"
 name = "FINAL FANTASY XII THE ZODIAC AGE"
-version = "1.0.4"
-released = "2026-12-07"
+version = "1.0.5"
+released = "2026-12-24"
 authors = ["igawa6", "shamonj03"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100EB100AB42000"
@@ -22,7 +22,7 @@ romfs_marker = "FFXII_TZA.vbf"
 [builds."1.1.0"]
 main = "c2932c4d1c84ed7def7ceb1042b78951"
 sdk = "e29be8ad6778527aa248310d0c71a8a5"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

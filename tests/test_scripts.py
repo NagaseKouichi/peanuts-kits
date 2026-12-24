@@ -24,7 +24,7 @@ def fake_repo(d):
     k = Path(d) / 'kits' / '0100152000022000'
     k.mkdir(parents=True)
     (k / 'kit.toml').write_text('name = "Mario Kart 8 Deluxe"\nversion = "1.4.0"\nauthors = ["davdxpx", "igawa6"]\n'
-                                '[builds."4.0.0"]\nmain = "aa"\n[builds."4.0.1"]\nmain = "bb"\n', encoding='utf-8')
+                                '[builds."4.0.0"]\nmain = "aa"\nstatus = "untested"\n[builds."4.0.1"]\nmain = "bb"\nstatus = "supported"\n', encoding='utf-8')
     (Path(d) / 'catalog').mkdir()
     (Path(d) / 'catalog/games.tsv').write_text('# head\n0100152000022000\tMario Kart 8 Deluxe\t\tyes\t\tblocker-3\tMK8D\n', encoding='utf-8')
     return Path(d)
@@ -83,8 +83,11 @@ class Catalog(unittest.TestCase):
             root = fake_repo(d)
             self.assertEqual(catalog.game_options(root), ['Mario Kart 8 Deluxe 4.0.1 (0100152000022000)',
                                                           'Mario Kart 8 Deluxe 4.0.0 (0100152000022000)'])
-            self.assertIn('| 4.0.0, 4.0.1 | [1.4.0]', catalog.page(root))
+            self.assertIn('| 4.0.0, 4.0.1 | 4.0.0: Untested, 4.0.1: Supported | [1.4.0]', catalog.page(root))
             self.assertEqual(catalog.problems(root), [])
+
+    def test_versions_tested_alike_share_one_word(self):
+        self.assertEqual(catalog.tested({'builds': {'1.0.0': {'status': 'verified'}, '1.1.0': {'status': 'verified'}}}), 'Verified')
 
     def test_the_repository_is_in_step(self):
         self.assertEqual(catalog.problems(), [])

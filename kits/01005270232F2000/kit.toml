@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/01005270232f2000"
 title_id = "01005270232F2000"
 name = "OCTOPATH TRAVELER 0"
-version = "1.2.2"
-released = "2026-12-07"
+version = "1.2.3"
+released = "2026-12-24"
 authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01005270232F2000"
@@ -22,7 +22,7 @@ romfs_marker = "Octopath_Traveler0/Content/Paks/pakchunk0-Switch.pak"
 [builds."1.0.5"]
 main = "9fe60a212cff9b9a3656ab63d4f882e5"
 sdk = "7bba185a35ee9b4d0af66a4df910a823"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

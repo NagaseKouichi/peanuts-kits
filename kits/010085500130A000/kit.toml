@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/010085500130a000"
 title_id = "010085500130A000"
 name = "LEGO CITY UNDERCOVER"
-version = "1.0.3"
-released = "2026-12-10"
+version = "1.0.4"
+released = "2026-12-24"
 authors = ["igawa6", "intermission88"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010085500130A000"
@@ -22,7 +22,7 @@ romfs_marker = "GAME.DAT"
 [builds."1.0.3"]
 main = "32c590b06495654696eb5f2bdfadddd0"
 sdk = "9f841a6521ca02a184ce694c3e242519"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]
