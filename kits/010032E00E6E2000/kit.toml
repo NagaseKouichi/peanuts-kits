@@ -4,6 +4,7 @@ title_id = "010032E00E6E2000"
 name = "Return of the Obra Dinn"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["igawa6"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/010032E00E6E2000"
 

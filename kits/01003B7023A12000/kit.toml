@@ -4,6 +4,7 @@ title_id = "01003B7023A12000"
 name = "Atelier Ryza: Ever Darkness & the Secret Hideout DX (Asia)"
 version = "1.0.0"
 released = "2026-12-18"
+authors = ["giftederic"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003B7023A12000"
 
