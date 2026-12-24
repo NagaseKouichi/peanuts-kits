@@ -22,7 +22,7 @@ romfs_marker = "Archive/Permanent~01Boot.nx.bea"
 [builds."1.2.0"]
 main = "bfed48f22df30be71b4eeae5b0373a9f"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

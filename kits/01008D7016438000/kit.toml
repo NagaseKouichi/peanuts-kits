@@ -22,7 +22,7 @@ romfs_marker = "ROBO_CN.CPK"
 [builds."1.00"]
 main = "311947020f64f5742ce3c16162c4d87f"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

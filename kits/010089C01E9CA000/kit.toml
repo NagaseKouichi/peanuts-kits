@@ -22,7 +22,7 @@ romfs_marker = "Core/Movies/intro.webm"
 [builds."1.5.1"]
 main = "c05f42851f168030c15689cdbfac742c"
 sdk = "38873c89d24e5d11020e8d0aafe51cab"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

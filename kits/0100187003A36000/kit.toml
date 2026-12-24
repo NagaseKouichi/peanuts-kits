@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/0100187003a36000"
 title_id = "0100187003A36000"
 name = "Pokémon: Let's Go, Eevee!"
-version = "1.0.3"
-released = "2026-12-10"
+version = "1.0.4"
+released = "2026-12-24"
 authors = ["fireworksordie"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/0100187003A36000"
@@ -22,7 +22,7 @@ romfs_marker = "bin/app/staff_roll/bin/staff_roll_00.arc"
 [builds."1.0.2"]
 main = "5831ec64d6b696fd69e69505821b97b1"
 sdk = "1101700d4118f1fd1458391c671f81d5"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

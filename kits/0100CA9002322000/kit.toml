@@ -22,7 +22,7 @@ romfs_marker = "Cutscenes/cutscene1/cutscene1_0.bntx.z"
 [builds."4.1.1"]
 main = "4417bbfe114aa26572fcc0635e02f58f"
 sdk = "d6afd2cb180ca36e58ec21a12cf27eec"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

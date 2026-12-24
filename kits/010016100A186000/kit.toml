@@ -22,7 +22,7 @@ romfs_marker = "Bundle/Cutscenes/cutscene5/cutscene5_0[8888].bntx.z"
 [builds."2.2.1"]
 main = "d6759070f75cc4c8a5b8ea59f52292a5"
 sdk = "d95547528dcd684e2813ec83d338a472"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

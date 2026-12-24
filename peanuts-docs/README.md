@@ -18,6 +18,7 @@ here, apart from the app, so a game can get better the day its fix is reviewed. 
 
 - [Make a kit](creators/README.md): from your own dump to a released kit.
 - [The kit folder](creators/kit-folder.md): what goes where in `kits/<title ID>/`, versions and notes.
+- [How far tested](creators/how-far-tested.md): what `verified`, `supported`, `experimental` and `untested` say.
 - [What a kit holds](creators/what-a-kit-holds.md): the zero game data rule and the format's limits.
 - [The agents' guide](agents/README.md): bring-up, graphics, debugging and the new-game pull request, step by step.
 - [The game profile](reference/game-profile.md): every key of `game.tsv`.

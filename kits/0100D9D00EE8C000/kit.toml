@@ -23,7 +23,7 @@ romfs_marker = "Res/NX/sound/bgm/dlc_pack00.g1l"
 [builds."1.0.0"]
 main = "b9146e1cad9e36ba61c7dad612156f04"
 sdk = "5fd4f531c1195e9e5510c9e73f22cd39"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

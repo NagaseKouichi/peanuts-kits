@@ -22,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Movie/ev_movie_w07_b.usm"
 [builds."2.20"]
 main = "95548fabbca7a4f723c3468e5cfb34d0"
 sdk = "71b1a025aa30641a53aa4fc53ca742a6"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

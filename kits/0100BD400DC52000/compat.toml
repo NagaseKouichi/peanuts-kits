@@ -1,0 +1,16 @@
+format = "pnk-compat/1"
+
+[overall]
+status = "playable"
+confidence = "device-verified"
+tested_versions = ["1.14"]
+
+[[device_reports]]
+device = "Retroid Pocket G2"
+gpu = "Adreno 735"
+driver = "Turnip 27.0.0-R2"
+game_version = "1.14"
+kit_version = "1.0.0"
+status = "playable"
+tested_on = "2026-12-23"
+notes = "11.8 minutes of play from a new game. Log: https://github.com/user-attachments/files/36760279/spiritfarer-kit-1.0.0-from-pnk.txt"

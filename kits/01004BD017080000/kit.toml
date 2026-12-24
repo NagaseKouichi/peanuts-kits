@@ -22,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/Movie/GS2_OP_HD_JPN.VP9.usm"
 [builds."1.0.3"]
 main = "a481e5e6a88fdfb77e3bb158c3b89b7b"
 sdk = "f6931914435114887d4648aaeeac3f90"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

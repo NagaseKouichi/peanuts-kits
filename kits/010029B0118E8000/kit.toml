@@ -21,7 +21,7 @@ romfs_marker = "UI/MOVIES/1254893.BIK"
 [builds."1.0.3"]
 main = "799d1061182c1302e08e706b84ce76e5"
 sdk = "d9add76fc264863d85fbbd1d70076c76"
-status = "supported"
+status = "verified"
 shaders = "base"
 
 [capabilities]

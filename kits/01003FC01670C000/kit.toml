@@ -2,8 +2,8 @@ format = "pnk/1"
 id = "peanuts/01003fc01670c000"
 title_id = "01003FC01670C000"
 name = "13 Sentinels: Aegis Rim"
-version = "1.0.2"
-released = "2026-12-07"
+version = "1.0.3"
+released = "2026-12-24"
 authors = ["igawa6", "intermission88"]
 license = "GPL-3.0-only"
 source = "https://github.com/davdxpx/peanuts-kits/tree/main/kits/01003FC01670C000"
@@ -22,7 +22,7 @@ romfs_marker = "ROBO_US.CPK"
 [builds."1.10"]
 main = "4b632573ca5c160eabb70519fb622718"
 sdk = "2d369d9999e3e10e665106f840ffff9b"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

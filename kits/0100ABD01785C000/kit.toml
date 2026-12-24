@@ -22,7 +22,7 @@ romfs_marker = "game.zip"
 [builds."1.0.3"]
 main = "b3ad5072371479730d49baebd0c4ec82"
 sdk = "2bf3519216f5b9d3e8ce26863c2e98b6"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

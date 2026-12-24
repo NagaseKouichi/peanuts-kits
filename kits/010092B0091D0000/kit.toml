@@ -22,7 +22,7 @@ romfs_marker = "data/sound/streamsmulti.pck"
 [builds."1.0.3"]
 main = "ad75285a65eb6ffddfb7df4ec09732cf"
 sdk = "d32250c35c0ed7a04f560320b32d9c41"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

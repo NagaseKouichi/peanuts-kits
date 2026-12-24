@@ -22,7 +22,7 @@ romfs_marker = "TDATA/BUSTUP.G1T"
 [builds."1.1.1"]
 main = "f5ab74b9d45f955de2dc91da8e039c57"
 sdk = "dfa12b7019fffbe725fa4b4f1335988c"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

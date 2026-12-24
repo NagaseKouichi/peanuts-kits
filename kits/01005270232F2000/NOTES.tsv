@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.2.3	2026-12-24	0.2.3
+changed	Says how far each game version was tested.	davdxpx
 version	1.2.2	2026-12-20	0.2.3
 changed	Available from Peanuts Native 0.2.3.	davdxpx
 version	1.2.1	2026-12-07	0.2.0	98607567daa35d01ae662bdf1290368d231c4ffe0691575ebe3d5bc3dd1f0e32

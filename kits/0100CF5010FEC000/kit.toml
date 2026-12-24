@@ -23,7 +23,7 @@ romfs_marker = "movie/event/eve000.bk2"
 [builds."1.0.0"]
 main = "a1ce2940d813acaba84073fdcc103d09"
 sdk = "357efc198e728cb5d55265aff304f03c"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

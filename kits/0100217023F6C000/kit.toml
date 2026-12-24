@@ -22,7 +22,7 @@ romfs_marker = "audiogroup_music.dat"
 [builds."1.0.0"]
 main = "c66955cb8eb7c48507ab69c7d8b0dde9"
 sdk = "fed212d6e0963706f9f4b16ea5d65879"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

@@ -22,7 +22,7 @@ romfs_marker = "data/Model.cpk"
 [builds."1.0.1a"]
 main = "93a79c77da81f7f15db021c5c7431eb4"
 sdk = "5fd4f531c1195e9e5510c9e73f22cd39"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

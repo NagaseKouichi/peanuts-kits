@@ -22,7 +22,7 @@ romfs_marker = "Menus/menus/spriteset.dat"
 [builds."1.12.0"]
 main = "28ca125827f8105a3accfb212d3138fa"
 sdk = "d6afd2cb180ca36e58ec21a12cf27eec"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]

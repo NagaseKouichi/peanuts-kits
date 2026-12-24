@@ -12,7 +12,7 @@ better without a new app.
 - **Use previous version** (Library › Kits › the game) goes back to the kit before. If a game got worse with a kit update, this tells at once
   whether the kit is the cause: say so in the issue.
 
-[Supported games](supported-games.md) lists every game a kit is released for.
+[Supported games](supported-games.md) lists every game a kit is released for, and how far each was played.
 
 ## A problem
 

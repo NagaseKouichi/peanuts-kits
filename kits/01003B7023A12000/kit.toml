@@ -23,7 +23,7 @@ romfs_marker = "Data/NX/Sound/pack01.ktsl2stbin"
 [builds."1.2.0"]
 main = "4102b882146c189b4178f49e0b3cc6cc"
 sdk = "f118ae1c2e7728471aaf1a0d58484968"
-status = "supported"
+status = "experimental"
 shaders = "base"
 
 [capabilities]

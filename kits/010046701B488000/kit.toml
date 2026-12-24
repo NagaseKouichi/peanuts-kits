@@ -23,7 +23,7 @@ romfs_marker = "Data/StreamingAssets/aa/Switch/menus_scenes_worldmap_13508ecc5fd
 [builds."1.21"]
 main = "3f3a13a214350f46753ad9c286d7a19f"
 sdk = "6075151627016eef437c1312f2e3ed56"
-status = "experimental"
+status = "supported"
 shaders = "base"
 
 [capabilities]

@@ -22,7 +22,7 @@ romfs_marker = "Data/StreamingAssets/AssetBundles/Switch/audio"
 [builds."1.0.1"]
 main = "53153920243843459f88ace4c34cee46"
 sdk = "184751379007f9c50fc96ba4d26a5dca"
-status = "supported"
+status = "untested"
 shaders = "base"
 
 [capabilities]
