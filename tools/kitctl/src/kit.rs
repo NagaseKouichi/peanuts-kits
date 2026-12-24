@@ -13,8 +13,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use pnk_format::{
-    BuildStatus, CompatReport, KitManifest, MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
-    canonical_tree_digest, check_needs, is_feature_name, is_shader_table, module_for_path, parse_compat_report, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+    BuildStatus, CompatReport, KitManifest, MAX_ARCHIVE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, check_needs, is_feature_name, max_entry_bytes, module_for_path, parse_compat_report, parse_kit_manifest, sha256_hex, sign_kit_toml, unknown_words, validate_zero_game_data,
 };
 
 use crate::Res;
@@ -330,7 +330,7 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
         if path.ends_with(".py") {
             p.push(format!("{path}: code goes in extra/ (the app's own tools carry it), a kit holds data only"));
         }
-        let limit = if is_shader_table(path) { MAX_TABLE_BYTES } else { MAX_MANIFEST_BYTES };
+        let limit = max_entry_bytes(path);
         if (path.ends_with(".tsv") || path.ends_with(".toml")) && bytes.len() > limit {
             p.push(format!("{path}: {} MiB, the app takes {} MiB for this file", mib(bytes.len()), mib(limit)));
         }
@@ -403,6 +403,8 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
                     if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
                         p.push(format!("the .pnk does not open: {e}"));
                     }
+                    // The app reads a word it does not know; a kit is written with the ones there are.
+                    p.extend(unknown_words(sealed.as_bytes(), files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| b.as_slice())));
                     match files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| parse_compat_report(b)).transpose() {
                         Ok(compat) => p.extend(verified_problems(&m, compat.as_ref())),
                         Err(e) => p.push(format!("compat.toml: {e}")),
@@ -429,7 +431,8 @@ pub fn verify_signed(dist: &Path, root_keys: &Path) -> Res<bool> {
     let text = fs::read(root_keys).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let roots = pnk_format::parse_root_keys_bytes(&text).map_err(|e| format!("{}: {e}", root_keys.display()))?;
     let today = crate::feed::now_rfc3339()[..10].to_string();
-    let policy = TrustPolicy { root_keys: roots, now_utc_date: Some(today), ..TrustPolicy::default() };
+    let mut policy = TrustPolicy::default();
+    (policy.root_keys, policy.now_utc_date) = (roots, Some(today));
     let (mut good, mut bad) = (0, 0);
     let mut names: Vec<_> = fs::read_dir(dist).map_err(|e| format!("{}: {e}", dist.display()))?.filter_map(|e| e.ok()).map(|e| e.path()).collect();
     names.sort();

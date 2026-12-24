@@ -11,7 +11,7 @@ commit = "3194b7cdfab9c880b611fb271adf2dd1004b9236"
 
 [pnk_crates]
 repository = "https://github.com/davdxpx/pnk-crates"
-commit = "e614590f8ff58d8c6075ce1de5985c6c9c57dc07"
+commit = "d030bc9d3dfb17399285958ab77e1a1d080e6739"
 
 [abi]
 core_api = 2
