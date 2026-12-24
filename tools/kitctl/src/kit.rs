@@ -13,8 +13,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use pnk_format::{
-    MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
-    canonical_tree_digest, check_needs, is_feature_name, is_shader_table, module_for_path, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
+    BuildStatus, CompatReport, KitManifest, MAX_ARCHIVE_BYTES, MAX_MANIFEST_BYTES, MAX_TABLE_BYTES, MAX_UNPACKED_BYTES, TrustPolicy, build_pnk_zip_with_cert,
+    canonical_tree_digest, check_needs, is_feature_name, is_shader_table, module_for_path, parse_compat_report, parse_kit_manifest, sha256_hex, sign_kit_toml, validate_zero_game_data,
 };
 
 use crate::Res;
@@ -260,6 +260,28 @@ pub fn pack_all(repo: &Path, ids: &[String], out: &Path, signer: Option<&Signer>
     Ok(true)
 }
 
+/// `verified` says that someone built the game from exactly this kit and played it: compat.toml names who with and links the log.
+pub fn verified_problems(m: &KitManifest, compat: Option<&CompatReport>) -> Vec<String> {
+    let proven = |game: &str| {
+        compat.is_some_and(|c| {
+            c.device_reports.iter().any(|r| {
+                r.game_version == game
+                    && r.kit_version.as_deref() == Some(m.version.as_str())
+                    && r.notes.as_deref().is_some_and(|n| n.contains("https://"))
+            })
+        })
+    };
+    let bare = m.builds.values().filter(|b| b.status == BuildStatus::Verified && !proven(&b.version));
+    bare.map(|b| {
+        format!(
+            "kit.toml: {} is \"verified\", but compat.toml has no [[device_reports]] of it with kit_version {} and a link to the log in notes: \
+             add one, or say \"supported\" (peanuts-docs/creators/how-far-tested.md)",
+            b.version, m.version
+        )
+    })
+    .collect()
+}
+
 /// Every problem of one kit folder, in words a contributor can act on. Empty: the kit is good.
 pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> Vec<String> {
     let dir = repo.join("kits").join(id);
@@ -375,10 +397,17 @@ pub fn check(repo: &Path, id: &str, lock: &CoreLock, index: Option<&Index>) -> V
                 p.push(format!("the .pnk is {} MiB, the app takes {} MiB", mib(zip.len()), mib(MAX_ARCHIVE_BYTES)));
             }
             let sealed = sealed_toml(&kit, &files).unwrap_or_default();
-            if let Err(e) = parse_kit_manifest(sealed.as_bytes()) {
-                p.push(format!("kit.toml: {e}"));
-            } else if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
-                p.push(format!("the .pnk does not open: {e}"));
+            match parse_kit_manifest(sealed.as_bytes()) {
+                Err(e) => p.push(format!("kit.toml: {e}")),
+                Ok(m) => {
+                    if let Err(e) = pnk::probe_kit_bytes(&zip, &TrustPolicy::default(), None) {
+                        p.push(format!("the .pnk does not open: {e}"));
+                    }
+                    match files.iter().find(|(f, _)| f == "compat.toml").map(|(_, b)| parse_compat_report(b)).transpose() {
+                        Ok(compat) => p.extend(verified_problems(&m, compat.as_ref())),
+                        Err(e) => p.push(format!("compat.toml: {e}")),
+                    }
+                }
             }
             if let Some(entry) = index.and_then(|i| i.kits.get(id)) {
                 if entry.version == kit.version && entry.payload_sha256 != payload_digest(&sealed) {
@@ -491,6 +520,34 @@ mod tests {
         assert!(sealed.contains("shaders = { sha256 = \"") && sealed.contains("impact = \"shaders\""));
         assert_eq!(sealed, sealed_toml(&kit("format = \"pnk/1\"\n"), &files).unwrap());
         assert!(sealed_toml(&kit("format = \"pnk/1\"\n[modules]\n"), &files).is_err());
+    }
+
+    #[test]
+    fn verified_needs_a_run_of_this_kit_with_its_log() {
+        let m = parse_kit_manifest(
+            format!(
+                "format = \"pnk/1\"\nid = \"peanuts/x\"\ntitle_id = \"0100000000010000\"\nname = \"X\"\nversion = \"1.1.0\"\n\
+                 [abi]\ncore_api = 2\nmin_app = \"0.2.3\"\nprofile_schema = 8\nshader_chain = 2\n\
+                 [game]\nprogram_id = \"0100000000010000\"\nengine = \"custom\"\n\
+                 [builds.\"1.4.1\"]\nmain = \"aa\"\nstatus = \"verified\"\n[builds.\"1.3.0\"]\nmain = \"bb\"\nstatus = \"untested\"\n\
+                 [capabilities]\n[modules]\nprofile = {{ sha256 = \"{}\", impact = \"code\" }}\n",
+                "a".repeat(64)
+            )
+            .as_bytes(),
+        )
+        .unwrap();
+        let report = |game: &str, kit: &str, notes: &str| {
+            let t = format!(
+                "format = \"pnk-compat/1\"\n[overall]\nstatus = \"playable\"\nconfidence = \"device-verified\"\n\
+                 [[device_reports]]\ndevice = \"AYN Thor\"\ngame_version = \"{game}\"\nkit_version = \"{kit}\"\nstatus = \"playable\"\nnotes = \"{notes}\"\n"
+            );
+            verified_problems(&m, Some(&parse_compat_report(t.as_bytes()).unwrap())).len()
+        };
+        assert_eq!(verified_problems(&m, None).len(), 1);
+        assert_eq!(report("1.4.1", "1.1.0", "12 minutes. Log: https://github.com/x/log.txt"), 0);
+        assert_eq!(report("1.4.1", "1.0.0", "https://github.com/x/log.txt"), 1, "an earlier kit");
+        assert_eq!(report("1.3.0", "1.1.0", "https://github.com/x/log.txt"), 1, "another game version");
+        assert_eq!(report("1.4.1", "1.1.0", "12 minutes"), 1, "no log");
     }
 
     #[test]
