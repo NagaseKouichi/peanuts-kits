@@ -14,7 +14,7 @@ use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use ed25519_dalek::{Signer as _, SigningKey};
-use pnk::{ChangeLine, KitChanges, OlderKit, PnkFeedEntry, PnkFeedManifest};
+use pnk::{ChangeLine, KitBuild, KitChanges, OlderKit, PnkFeedEntry, PnkFeedManifest};
 use pnk_format::{open_container, parse_kit_manifest, sha256_hex};
 use serde_json::{Value, json};
 
@@ -38,6 +38,8 @@ pub struct IndexEntry {
     pub core_api: u32,
     pub engine_baseline: u32,
     pub needs: Vec<String>,
+    /// How far each game version was played (kit.toml's [builds] status). None in an index from before the field.
+    pub builds: Option<Vec<KitBuild>>,
     /// Earlier versions, newest first: for apps that cannot use this one, and for a player who wants one back.
     pub older: Vec<OlderKit>,
 }
@@ -59,6 +61,7 @@ fn older_versions(now: &IndexEntry, before: &IndexEntry) -> Vec<OlderKit> {
         min_app_version: Some(before.min_app.clone()),
         size: Some(before.size),
         needs: Some(before.needs.clone()),
+        builds: before.builds.clone(),
     };
     let mut later = vec![(now.needs.clone(), now.engine_baseline)];
     let mut out = Vec::new();
@@ -110,6 +113,7 @@ pub fn read_index(path: &Path) -> Res<Index> {
                 core_api: n(e, "core_api") as u32,
                 engine_baseline: n(e, "engine_baseline") as u32,
                 needs: e.get("needs").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?.unwrap_or_default(),
+                builds: e.get("builds").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?,
                 older: e.get("older").map(|v| serde_json::from_value(v.clone())).transpose().map_err(|e| format!("index.json: {id}: {e}"))?.unwrap_or_default(),
             },
         );
@@ -127,7 +131,8 @@ fn index_json(idx: &Index, generated_at: &str) -> String {
                 json!({
                     "name": e.name, "version": e.version, "file": e.file, "url": e.url, "size": e.size,
                     "sha256": e.sha256, "payload_sha256": e.payload_sha256, "tag": e.tag, "min_app": e.min_app,
-                    "core_api": e.core_api, "engine_baseline": e.engine_baseline, "needs": e.needs, "older": e.older,
+                    "core_api": e.core_api, "engine_baseline": e.engine_baseline, "needs": e.needs, "builds": e.builds,
+                    "older": e.older,
                 }),
             )
         })
@@ -175,6 +180,7 @@ pub fn write_release(repo: &Path, dist: &Path, tag: &str, out: &Path, previous: 
             core_api: m.abi.core_api,
             engine_baseline: m.abi.engine_baseline,
             needs: m.abi.needs.clone(),
+            builds: Some(KitBuild::of(&m)),
             older: Vec::new(),
         };
         match before.as_ref().and_then(|b| b.kits.get(&m.title_id)) {
@@ -218,6 +224,7 @@ pub fn write_release(repo: &Path, dist: &Path, tag: &str, out: &Path, previous: 
                 size: Some(e.size),
                 notes: None,
                 needs: Some(e.needs.clone()),
+                builds: e.builds.clone(),
                 older: e.older.clone(),
                 changes: changes(repo, id)?,
             }))
@@ -266,6 +273,7 @@ mod tests {
             core_api: 2,
             engine_baseline: baseline,
             needs: needs.iter().map(|n| n.to_string()).collect(),
+            builds: Some(vec![KitBuild { version: "1.4.1".into(), status: pnk_format::BuildStatus::Supported }]),
             older,
         }
     }
@@ -297,5 +305,24 @@ mod tests {
         assert_eq!(versions(&now.older), ["3.3.0", "3.2.0", "3.1.0", "2.5.0", "1.5.0"]);
         let next = entry("4.0.0", &[], 0, vec![]);
         assert_eq!(versions(&older_versions(&next, &now)), ["3.4.0", "3.3.0", "3.2.0"]);
+    }
+
+    #[test]
+    fn an_earlier_version_keeps_how_far_it_was_played_and_the_index_remembers_it() {
+        let (before, now) = (entry("1.0.0", &[], 0, vec![]), entry("1.1.0", &[], 0, vec![]));
+        assert_eq!(older_versions(&now, &before)[0].builds, before.builds);
+        let dir = std::env::temp_dir().join(format!("kitctl-index-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("index.json");
+        let builds = before.builds.clone();
+        let text = index_json(&Index { tag: "t".into(), kits: BTreeMap::from([("0100000000010000".to_string(), before)]) }, "2026-12-24T00:00:00Z");
+        fs::write(&path, &text).unwrap();
+        assert_eq!(read_index(&path).unwrap().kits["0100000000010000"].builds, builds);
+        // The index of a release from before the field.
+        let mut old: Value = serde_json::from_str(&text).unwrap();
+        old["kits"]["0100000000010000"].as_object_mut().unwrap().remove("builds");
+        fs::write(&path, old.to_string()).unwrap();
+        assert_eq!(read_index(&path).unwrap().kits["0100000000010000"].builds, None);
+        fs::remove_dir_all(&dir).unwrap();
     }
 }
